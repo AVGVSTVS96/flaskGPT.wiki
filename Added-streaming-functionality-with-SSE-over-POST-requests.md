@@ -1,5 +1,5 @@
 ## [Implementing Streaming using SSE over POST](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a)
-The streamingSSE branch makes several changes to switch from the URL query parameter
+The streamingSSE branch makes [several changes](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a) to switch from the URL query parameter
 method in the urlStreaming branch to the new method that uses Server-Sent Events (SSE) with POST requests:
 
 ### 1. Modify Flask route for /gpt4 endpoint to accept POST requests
