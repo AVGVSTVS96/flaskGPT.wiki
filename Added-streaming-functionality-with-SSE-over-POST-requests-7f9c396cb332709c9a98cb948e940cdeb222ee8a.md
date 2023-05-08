@@ -22,6 +22,6 @@ method in the urlStreaming branch to the new method that uses Server-Sent Events
      model's response.
    - Extract the actual content from the response data string.
 
-These changes transition the project from the urlStreaming method to the more
-efficient and secure streamingSSE method for sending user input and message
-history to the server and receiving the GPT model's output.
+These changes transition the project from the URL query method to the more
+efficient and secure SSE over POST method for sending user input and message
+history to the server in the request body of the POST request and streaming the GPT model's output as an event-stream
