@@ -1,4 +1,4 @@
-## [Implementation Commit](https://github.com/AVGVSTVS96/flaskGPT/commit/f5dec68ceec5e444c94a7336a95aa2bb642ec43b)
+## [Implementing Streaming using SSE over POST](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a)
 The streamingSSE branch makes several changes to switch from the URL query parameter
 method in the urlStreaming branch to the new method that uses Server-Sent Events (SSE) with POST requests:
 
@@ -28,9 +28,9 @@ efficient and secure SSE over POST method for sending user input and message
 history to the server in the request body of the POST request and streaming the GPT model's output as an event-stream
 
 ## [Fixing new [DONE] message problem](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a)
-The first working version of streaming using POST request body to carry message history and user input was introduced in this [commit](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a) but was not implemented perfectly. 
+The first working version of streaming using POST request body to carry message history and user input was introduced in this [commit](https://github.com/AVGVSTVS96/flaskGPT/commit/7f9c396cb332709c9a98cb948e940cdeb222ee8a) but was not exactly implemented correctly. 
 
-- That commit added code that yielded a [DONE] message in the `app.py`, causing it to become appended to assistant responses on rare occasions. 
+- It added code that yielded a [DONE] message in the `app.py`, causing it to become appended to assistant responses on rare occasions. 
 - To interact with the [DONE] message, a condition was added to `main.js`. This condition relied on the [DONE] message before appending the assistant response to the messages array. 
 
 This was unnecessary because the Fetch API's reader provides a done attribute to indicate the end of the stream. This redundant code was removed in this [commit](https://github.com/AVGVSTVS96/flaskGPT/commit/f5dec68ceec5e444c94a7336a95aa2bb642ec43b). 
